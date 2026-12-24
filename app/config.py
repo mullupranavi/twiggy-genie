@@ -22,7 +22,7 @@ _load_env_file()
 
 
 def _database_url() -> str:
-    url = os.getenv("DATABASE_URL", "sqlite:///./twiggy.db")
+    url = os.getenv("DATABASE_URL", "sqlite:///./twiggy.db").strip().strip("'\"")
     # Hosts hand out postgres:// or postgresql:// URLs. SQLAlchemy needs the driver name too.
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
@@ -31,7 +31,24 @@ def _database_url() -> str:
 
 
 DATABASE_URL = _database_url()
-PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:8000").rstrip("/")
+# Render sets RENDER_EXTERNAL_URL by itself.
+PUBLIC_URL = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000").rstrip("/")
+
+# AI models, best first. Gemini and Groq both speak the same "OpenAI-style" API.
+# If one is slow, busy or out of free quota, the next one takes over (see llm.py).
+def _models(name: str, default: str) -> list[str]:
+    return [m.strip() for m in (os.getenv(name) or default).split(",") if m.strip()]
+
+
+LLM_PROVIDERS = [
+    {"name": "gemini", "key": os.getenv("GEMINI_API_KEY", "").strip(), "model": model,
+     "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"}
+    for model in _models("GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash")
+] + [
+    {"name": "groq", "key": os.getenv("GROQ_API_KEY", "").strip(), "model": model,
+     "url": "https://api.groq.com/openai/v1/chat/completions"}
+    for model in _models("GROQ_MODEL", "openai/gpt-oss-120b")
+]
 
 # Money rules
 RECONFIRM_ABOVE = 2000          # rupees; above this we ask a second time

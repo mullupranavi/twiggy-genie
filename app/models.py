@@ -101,6 +101,14 @@ class Confirmation(Base):
     used_at: Mapped[datetime | None]
 
 
+class Chat(Base):
+    """One running Genie conversation per user."""
+    __tablename__ = "chats"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    messages: Mapped[list] = mapped_column(default=list)  # [{"role", "content"}]
+    state: Mapped[dict] = mapped_column(default=dict)     # limits, recent options, pending confirmation
+
+
 class Order(Base):
     __tablename__ = "orders"
     id: Mapped[str] = mapped_column(String(20), primary_key=True)

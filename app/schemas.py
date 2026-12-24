@@ -36,12 +36,19 @@ class RestaurantMatch(RestaurantOut):
     matching_dishes: list[DishOut]
 
 
+class RuledOut(BaseModel):
+    name: str
+    reason: str
+
+
 class SearchResult(BaseModel):
     restaurants: list[RestaurantMatch]
     total_matching_restaurants: int
     applied_filters: dict = Field(description="Filters used, including those from the user's profile")
     blocked_matches: list[str] = Field(
         description="Dishes that matched the words but are unsafe for this user, with the reason")
+    ruled_out: list[RuledOut] = Field(
+        description="Dishes that fit every other filter and were removed only for safety")
     notes: list[str]
 
 
@@ -57,6 +64,8 @@ class CartLine(BaseModel):
     quantity: int
     unit_price: int
     line_total: int
+    veg_type: str = ""
+    spice_level: int = 0
 
 
 class Cart(BaseModel):

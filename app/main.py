@@ -1,20 +1,18 @@
 """Puts the pieces together. Start with: uvicorn app.main:app --reload"""
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
-from mcp.server.transport_security import TransportSecuritySettings
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .api import router
+from .chat_api import router as chat_router
 from .db import init_db
 from .errors import RuleError
-from .mcp_server import mcp
+from .mcp_server import mcp_app
 
-# Stateless: any request can be served after a restart, because all state is in the database.
-# Host checking is off because every MCP call needs a secret token, which a hostile page does not have.
-mcp_app = mcp.streamable_http_app(
-    streamable_http_path="/mcp", stateless_http=True, json_response=True,
-    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+STATIC = Path(__file__).parent / "static"
 
 
 @asynccontextmanager
@@ -37,5 +35,12 @@ def health() -> dict:
     return {"ok": True}
 
 
+@app.get("/", include_in_schema=False)
+def website() -> FileResponse:
+    return FileResponse(STATIC / "index.html")
+
+
 app.include_router(router)
+app.include_router(chat_router)
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.mount("/", mcp_app)  # last, so it only gets paths nobody else handled (/mcp)

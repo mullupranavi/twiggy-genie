@@ -7,7 +7,10 @@ from sqlalchemy.orm import sessionmaker
 from .config import DATA_DIR, DATABASE_URL
 from .models import Base, Dish, Restaurant
 
-_args = {"check_same_thread": False, "timeout": 15} if DATABASE_URL.startswith("sqlite") else {}
+if DATABASE_URL.startswith("sqlite"):
+    _args = {"check_same_thread": False, "timeout": 15}
+else:
+    _args = {"prepare_threshold": None}  # Neon shares connections, so do not store prepared queries on them
 engine = create_engine(DATABASE_URL, connect_args=_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 

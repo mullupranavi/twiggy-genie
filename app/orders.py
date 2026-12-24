@@ -12,7 +12,7 @@ from .catalogue import allergen_notes
 from .errors import RuleError
 from .geo import travel_minutes
 from .models import CartItem, Confirmation, Dish, Order, Restaurant, User, now
-from .rules import check_dish, normalise_allergens
+from .rules import check_dish, normalise_allergens, normalise_diet
 from .schemas import Cart, CartLine, OrderOut, PlaceResult, Preview
 
 
@@ -32,19 +32,28 @@ def _check_restaurant(r: Restaurant, user: User) -> None:
         raise RuleError("OUT_OF_AREA", f"{r.name} is in {r.city} and cannot deliver to {user.city}.")
 
 
+def _check_safe(dish: Dish, user: User, avoid_allergens: list[str] | None, diet: str | None) -> None:
+    """The profile always applies. Limits from the chat can only make it stricter."""
+    allergens = normalise_allergens(list(user.allergens) + list(avoid_allergens or []))
+    check_dish(dish, user.diet, allergens)
+    if diet:
+        check_dish(dish, normalise_diet(diet), allergens)
+
+
 def view_cart(s: Session, user: User) -> Cart:
     items = _items(s, user)
     if not items:
         return Cart()
     r = items[0].dish.restaurant
     lines = [CartLine(dish_id=i.dish_id, name=i.dish.name, quantity=i.quantity, unit_price=i.dish.price,
-                      line_total=i.dish.price * i.quantity) for i in items]
+                      line_total=i.dish.price * i.quantity, veg_type=i.dish.veg_type,
+                      spice_level=i.dish.spice_level) for i in items]
     return Cart(restaurant_id=r.id, restaurant_name=r.name, items=lines, total=sum(x.line_total for x in lines),
                 eta_minutes=max(i.dish.prep_minutes for i in items) + travel_minutes(r, user))
 
 
 def add_to_cart(s: Session, user: User, dish_id: str, quantity: int = 1, mode: str = "add",
-                avoid_allergens: list[str] | None = None) -> Cart:
+                avoid_allergens: list[str] | None = None, diet: str | None = None) -> Cart:
     _lock(s, user)
     dish = s.get(Dish, dish_id.strip().upper())
     if dish is None:
@@ -61,7 +70,7 @@ def add_to_cart(s: Session, user: User, dish_id: str, quantity: int = 1, mode: s
         raise RuleError("BAD_QUANTITY", "Quantity must be at least 1. To remove a dish use mode='set' and quantity=0.")
 
     # Safety first, so an unsafe dish is always reported as unsafe.
-    check_dish(dish, user.diet, normalise_allergens(list(user.allergens) + list(avoid_allergens or [])))
+    _check_safe(dish, user, avoid_allergens, diet)
     _check_restaurant(dish.restaurant, user)
     if items and items[0].dish.restaurant_id != dish.restaurant_id:
         raise RuleError("DIFFERENT_RESTAURANT",
@@ -104,20 +113,21 @@ def _reasons_to_ask_again(cart: Cart, user: User) -> list[str]:
     return reasons
 
 
-def _recheck_cart(s: Session, user: User) -> Cart:
+def _recheck_cart(s: Session, user: User, avoid_allergens: list[str] | None = None, diet: str | None = None) -> Cart:
     """Run every rule again. The profile or the restaurant may have changed since adding."""
     items = _items(s, user)
     if not items:
         raise RuleError("EMPTY_CART", "The cart is empty.")
     for item in items:
         _check_restaurant(item.dish.restaurant, user)
-        check_dish(item.dish, user.diet, user.allergens)
+        _check_safe(item.dish, user, avoid_allergens, diet)
     return view_cart(s, user)
 
 
-def preview_order(s: Session, user: User, max_total: int | None = None) -> Preview:
+def preview_order(s: Session, user: User, max_total: int | None = None,
+                  avoid_allergens: list[str] | None = None, diet: str | None = None) -> Preview:
     _lock(s, user)
-    cart = _recheck_cart(s, user)
+    cart = _recheck_cart(s, user, avoid_allergens, diet)
     if max_total is not None and cart.total > max_total:
         raise RuleError("OVER_LIMIT", f"The total is Rs {cart.total}, above the limit of Rs {max_total}. Change the cart.")
     reasons = _reasons_to_ask_again(cart, user)

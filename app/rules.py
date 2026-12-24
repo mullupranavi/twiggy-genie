@@ -71,6 +71,16 @@ def why_blocked(dish, diet: str, allergens: list[str]) -> tuple[str, str] | None
     return None
 
 
+def short_reason(dish, diet: str, allergens: list[str]) -> str:
+    """The same decision in two or three words, for the screen."""
+    clash = sorted(set(dish.allergens) & set(allergens))
+    if clash:
+        return "Contains " + ", ".join(clash).replace("_", " ")
+    if diet == "jain" and dish.veg_type == "veg":
+        return "Not Jain-friendly"
+    return "Not vegetarian"
+
+
 def check_dish(dish, diet: str, allergens: list[str]) -> None:
     blocked = why_blocked(dish, diet, allergens)
     if blocked:

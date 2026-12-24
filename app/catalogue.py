@@ -8,8 +8,8 @@ from sqlalchemy.orm import Session, selectinload
 from .errors import RuleError
 from .geo import travel_minutes
 from .models import Dish, Restaurant, User
-from .rules import normalise_allergens, normalise_diet, unverifiable_allergens, why_blocked
-from .schemas import DishOut, MenuResult, RestaurantMatch, RestaurantOut, SearchResult
+from .rules import normalise_allergens, normalise_diet, short_reason, unverifiable_allergens, why_blocked
+from .schemas import DishOut, MenuResult, RestaurantMatch, RestaurantOut, RuledOut, SearchResult
 
 _FILLER = {"a", "an", "the", "some", "something", "food", "dish", "please", "for", "me", "with", "of", "and"}
 
@@ -78,12 +78,15 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
     closed = [r for r in restaurants_in if not r.is_open]
     open_ones = [r for r in restaurants_in if r.is_open]
 
-    def reason(d: Dish):
-        for one in diets:
-            blocked = why_blocked(d, one, allergens)
-            if blocked:
-                return blocked[1]
-        return None
+    def blocking_diet(d: Dish) -> str | None:
+        return next((one for one in sorted(diets) if why_blocked(d, one, allergens)), None)
+
+    def fits_filters(r: Restaurant, d: Dish) -> bool:
+        return ((price_cap is None or d.price <= price_cap)
+                and (min_rating is None or d.rating >= min_rating)
+                and (max_eta_minutes is None or d.prep_minutes + travel[r.id] <= max_eta_minutes)
+                and (min_spice is None or d.spice_level >= min_spice)
+                and (max_spice is None or d.spice_level <= max_spice))
 
     words = [w for w in _words(query or "") if w not in _FILLER]
     pairs = [(r, d) for r in open_ones for d in r.dishes]
@@ -103,23 +106,18 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
                     notes.append(f"Similar restaurant names: {', '.join(near)}. Ask the user first.")
 
     blocked: dict[str, str] = {}
+    ruled_out: dict[str, str] = {}
     safe: dict[str, list[Dish]] = {}
     travel = {r.id: travel_minutes(r, user) for r in open_ones}
     for r, d in pairs:
-        why = reason(d)
-        if why:
+        bad_diet = blocking_diet(d)
+        if bad_diet:
             base = d.name.split(" (")[0]
-            blocked.setdefault(base, why.replace(d.name, base))
+            blocked.setdefault(base, why_blocked(d, bad_diet, allergens)[1].replace(d.name, base))
+            if fits_filters(r, d):
+                ruled_out.setdefault(base, short_reason(d, bad_diet, allergens))
             continue
-        if price_cap is not None and d.price > price_cap:
-            continue
-        if min_rating is not None and d.rating < min_rating:
-            continue
-        if max_eta_minutes is not None and d.prep_minutes + travel[r.id] > max_eta_minutes:
-            continue
-        if min_spice is not None and d.spice_level < min_spice:
-            continue
-        if max_spice is not None and d.spice_level > max_spice:
+        if not fits_filters(r, d):
             continue
         safe.setdefault(r.id, []).append(d)
 
@@ -154,7 +152,8 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
     return SearchResult(
         restaurants=matches[:limit], total_matching_restaurants=len(matches),
         applied_filters={k: v for k, v in filters.items() if v not in (None, [])},
-        blocked_matches=list(blocked.values())[:5] if words else [], notes=notes)
+        blocked_matches=list(blocked.values())[:5] if words else [],
+        ruled_out=[RuledOut(name=n, reason=why) for n, why in list(ruled_out.items())[:6]], notes=notes)
 
 
 def menu(s: Session, user: User, restaurant_id: str) -> MenuResult:

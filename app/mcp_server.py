@@ -11,6 +11,7 @@ from mcp.server.auth.provider import AccessToken
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
@@ -52,6 +53,8 @@ RISKY = ToolAnnotations(read_only_hint=False, destructive_hint=True, open_world_
 
 DishId = Annotated[str, Field(description="Dish id, for example D0001")]
 Allergens = Annotated[list[str] | None, Field(description="Extra allergens the user mentioned in this chat")]
+StricterDiet = Annotated[Literal["veg", "jain", "eggetarian", "nonveg"] | None, Field(
+    description="A stricter diet the user asked for in this chat")]
 
 
 @contextmanager
@@ -73,8 +76,7 @@ def search_restaurants(
     cuisine: Annotated[str | None, Field(description="Biryani, Chinese, Desserts, Healthy, North Indian, Seafood, "
                                                      "South Indian or Street Food")] = None,
     veg_only: bool = False,
-    diet: Annotated[Literal["veg", "jain", "eggetarian", "nonveg"] | None, Field(
-        description="A stricter diet the user asked for in this chat")] = None,
+    diet: StricterDiet = None,
     avoid_allergens: Allergens = None,
     max_price: Annotated[int | None, Field(ge=1, description="Highest price of one dish, in rupees")] = None,
     min_rating: Annotated[float | None, Field(ge=0, le=5)] = None,
@@ -108,11 +110,12 @@ def add_to_cart(
         description="'add' adds to what is there. 'set' makes it exactly this number ('make it two'); "
                     "'set' with quantity 0 removes the dish.")] = "add",
     avoid_allergens: Allergens = None,
+    diet: StricterDiet = None,
 ) -> schemas.Cart:
     """Add a dish to the cart, change its quantity, or remove it.
     Refuses dishes that break the user's diet or contain their allergens."""
     with signed_in() as (s, user):
-        return orders.add_to_cart(s, user, dish_id, quantity, mode, avoid_allergens)
+        return orders.add_to_cart(s, user, dish_id, quantity, mode, avoid_allergens, diet)
 
 
 @mcp.tool(annotations=READ)
@@ -125,11 +128,13 @@ def view_cart() -> schemas.Cart:
 @mcp.tool(annotations=WRITE)
 def preview_order(
     max_total: Annotated[int | None, Field(ge=1, description="Total limit the user gave, e.g. 300 for 'under 300'")] = None,
+    avoid_allergens: Allergens = None,
+    diet: StricterDiet = None,
 ) -> schemas.Preview:
     """Check the cart and get a confirmation id. This does NOT order.
     Show the items, total, address and delivery time to the user, then wait for a clear yes."""
     with signed_in() as (s, user):
-        return orders.preview_order(s, user, max_total)
+        return orders.preview_order(s, user, max_total, avoid_allergens, diet)
 
 
 @mcp.tool(annotations=RISKY)
@@ -156,3 +161,10 @@ def cancel_order(order_id: str) -> schemas.OrderOut:
     """Cancel an order. Works only before the restaurant starts preparing it."""
     with signed_in() as (s, user):
         return orders.cancel_order(s, user, order_id)
+
+
+# Stateless: any request can be served after a restart, because all state is in the database.
+# Host checking is off because every MCP call needs a secret token, which a hostile page does not have.
+mcp_app = mcp.streamable_http_app(
+    streamable_http_path="/mcp", stateless_http=True, json_response=True,
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
