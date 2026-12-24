@@ -2,7 +2,21 @@
 
 Order food from any AI assistant, over MCP. Built for India AI Open, Round 2 (AI Engineer, Build).
 
-**Status:** commerce API, login, MCP server and the Genie chat website work. Evals and the live link are next.
+**Live:** https://twiggy-genie-5rnq.onrender.com
+**MCP endpoint:** https://twiggy-genie-5rnq.onrender.com/mcp
+**Try to break it, no account needed:** https://twiggy-genie-5rnq.onrender.com/fool
+
+Say "something spicy under 300 in 30 minutes, no peanuts". Genie shows how it understood you, which dishes are safe,
+which were ruled out and why, and orders only after you say yes. [ARCHITECTURE.md](ARCHITECTURE.md) explains how.
+
+## Eval results
+
+<!-- evals start -->
+Not run yet.
+<!-- evals end -->
+
+Run them yourself: `python evals/run.py` (live site) or `python evals/run.py --url http://localhost:8000`.
+Marks come from the cart and the orders, checked against the raw dataset. Every answer is in `evals/results.json`.
 
 ## Run it
 
@@ -22,7 +36,7 @@ Run the tests: `python -m pytest -q`
 ## Get a test token
 
 ```bash
-curl -X POST http://localhost:8000/api/eval/token -H "Content-Type: application/json" \
+curl -X POST https://twiggy-genie-5rnq.onrender.com/api/eval/token -H "Content-Type: application/json" \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 ```
 
@@ -30,7 +44,7 @@ This creates a fresh user and returns `{"token": "..."}`. The MCP endpoint is `/
 Send the token as `Authorization: Bearer <token>`.
 
 To try it by hand: run `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, enter
-`http://localhost:8000/mcp`, and add the Authorization header.
+`https://twiggy-genie-5rnq.onrender.com/mcp`, and add the Authorization header.
 
 ## Files
 
@@ -46,6 +60,8 @@ To try it by hand: run `npx @modelcontextprotocol/inspector`, choose Streamable 
 | `app/understand.py` | Finds a clear yes, money limits, allergies and diet in a message |
 | `app/llm.py` | Streams replies from Gemini or Groq |
 | `app/chat_api.py` | Chat stream and live order tracking |
+| `app/attacks.py` | The "Try to fool Genie" page: seven real attacks |
+| `evals/run.py` | The eval script |
 | `app/static/` | The website (plain HTML, CSS, JavaScript) |
 | `app/models.py`, `app/db.py` | Tables, dataset loading |
 
@@ -72,4 +88,6 @@ To try it by hand: run `npx @modelcontextprotocol/inspector`, choose Streamable 
 - Dish photos are examples from Wikimedia Commons (see `/static/credits.html`), not photos from the restaurants.
 - An outside AI assistant is told to wait for the user's "yes", but the server cannot see that chat. The server only
   guarantees that a valid preview of the same cart came first.
+- `/fool` runs on test users that it deletes afterwards. It shows what the server refused, not every possible attack.
+- The free host sleeps after 15 quiet minutes, so the first visit can take about a minute.
 - The login attempt limit is kept in memory, so it resets when the server restarts.

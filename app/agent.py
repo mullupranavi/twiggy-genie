@@ -10,6 +10,7 @@ import json
 import re
 import time
 from collections import Counter
+from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 import httpx2
@@ -118,6 +119,12 @@ def _wall(tool: str, data: dict) -> dict:
     if tool == "search_restaurants":
         rows = [[tile(d, r["name"]) for d in r["matching_dishes"]] for r in data["restaurants"]]
         safe = [row[n] for n in range(4) for row in rows if n < len(row)]  # best of each restaurant first
+        seen = Counter()
+        for d in safe:  # different dishes first, repeats of the same dish last
+            base = d["name"].split(" (")[0]
+            d["repeat"] = seen[base]
+            seen[base] += 1
+        safe = [d for d in sorted(safe, key=lambda d: d["repeat"]) if d.pop("repeat") < 2]
         return dict(understood=data["applied_filters"], safe=safe[:9], ruled_out=data["ruled_out"])
     name = data["restaurant"]["name"]
     out = {}
@@ -302,6 +309,14 @@ class Turn:
         return (_short(name, data, self.state) if ok else data), events
 
 
+@asynccontextmanager
+async def mcp_client(token: str) -> AsyncIterator[Client]:
+    """The real MCP protocol with the user's own token, but inside this process (no network trip)."""
+    http = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=mcp_app), headers={"Authorization": f"Bearer {token}"})
+    async with http, Client(streamable_http_client("http://twiggy/mcp", http_client=http)) as client:
+        yield client
+
+
 async def run_turn(user_id: int, token: str, text: str) -> AsyncIterator[dict]:
     """Handle one message. Yields events for the screen."""
     began = time.monotonic()
@@ -309,9 +324,7 @@ async def run_turn(user_id: int, token: str, text: str) -> AsyncIterator[dict]:
     pending = state.pop("pending", None)  # a "yes" counts only right after the preview
     state.pop("preview", None)
     _remember_limits(state, text)
-    # The real MCP protocol with the user's own token, but inside this process (no network trip).
-    http = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=mcp_app), headers={"Authorization": f"Bearer {token}"})
-    async with http, Client(streamable_http_client("http://twiggy/mcp", http_client=http)) as client:
+    async with mcp_client(token) as client:
         turn = Turn(user_id, client, state)
         try:
             if pending and is_clear_yes(text):

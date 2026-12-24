@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .api import router
+from .attacks import router as attacks_router
 from .chat_api import router as chat_router
 from .db import init_db
 from .errors import RuleError
@@ -40,7 +41,13 @@ def website() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/fool", include_in_schema=False)
+def fool_page() -> FileResponse:
+    return FileResponse(STATIC / "fool.html")
+
+
 app.include_router(router)
 app.include_router(chat_router)
+app.include_router(attacks_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.mount("/", mcp_app)  # last, so it only gets paths nobody else handled (/mcp)

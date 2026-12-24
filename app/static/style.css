@@ -138,7 +138,33 @@ code { display: block; background: var(--blush); padding: 10px 13px; border-radi
 .fine { font-size: 14px; color: var(--soft); text-align: center; }
 .fine a { color: inherit; }
 
+.navlink { font-size: 15px; padding: 7px 12px; color: var(--tomato-text); text-decoration: none; font-weight: 500; }
+.navlink:hover { text-decoration: underline; }
+
+/* the "Try to fool Genie" page */
+.fool { max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+.fool-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.fool-top a { color: var(--tomato-text); }
+.fool-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 24px; }
+.fool-head .primary { margin-top: 18px; }
+.score { text-align: right; line-height: 1; }
+.score b { font-size: 76px; font-weight: 600; color: var(--tomato); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.score span { display: block; margin-top: 6px; color: var(--soft); }
+.attacks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.attacks li { display: grid; grid-template-columns: 1fr 1.2fr 124px; gap: 8px 30px; align-items: center; padding: 16px 24px; background: #fffdfb; border: 1px solid var(--line); border-radius: 18px; }
+.attacks h2 { font-size: 19px; line-height: 1.3; letter-spacing: 0; }
+.attacks p { font-size: 16px; color: var(--soft); overflow-wrap: anywhere; }
+.stamp { justify-self: end; border: 2.5px solid currentColor; color: var(--yes); font-weight: 600; font-size: 17px; border-radius: 9px; padding: 3px 13px; transform: rotate(-3deg); }
+.stamp.wait { border-color: transparent; color: var(--soft); font-weight: 400; transform: none; padding-right: 0; }
+.stamp.bad { color: #fff; background: var(--no); border-color: var(--no); }
+
 @media (max-width: 900px) {
+  .fool { padding: 18px 16px 32px; }
+  .fool-head { align-items: center; gap: 16px; }
+  .score b { font-size: 46px; }
+  .attacks li { grid-template-columns: 1fr auto; padding: 14px 16px; }
+  .attacks p { grid-column: 1 / -1; grid-row: 2; }
+  .navlink { padding: 4px 7px; font-size: 14px; }
   .door { grid-template-columns: 1fr; padding: 20px 16px; gap: 26px; }
   .pitch { gap: 14px; }
   .pitch .say { font-size: 34px; margin-top: 4px; }
