@@ -8,15 +8,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked the spicy Mysore Masala Dosa from Sweet Corner 85. It arrives in 20 minutes and fits your budget and vegetarian preference nicely.",
+  "reply": "I have added a spicy Mysore Masala Dosa from Sweet Corner 85, which is vegetarian, under 300 rupees, and arrives in 20 minutes.",
   "items": [
    "1 x Mysore Masala Dosa (Regular)"
   ],
   "total": 272,
   "tool_calls": 3.0,
-  "seconds": 10.4,
-  "tokens_in": 5751,
-  "tokens_out": 99,
+  "seconds": 7.8,
+  "tokens_in": 5955,
+  "tokens_out": 103,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -28,15 +28,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked a healthy and light Quinoa Salad from Tadka Co 86 for your Jain lunch.",
+  "reply": "I picked a fresh Quinoa Salad from Tadka Co 86, which is light, healthy, and fits your Jain diet.",
   "items": [
    "1 x Quinoa Salad (Large)"
   ],
   "total": 483,
   "tool_calls": 3.0,
-  "seconds": 7.0,
-  "tokens_in": 7433,
-  "tokens_out": 72,
+  "seconds": 6.1,
+  "tokens_in": 7641,
+  "tokens_out": 68,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -48,13 +48,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Prawns contain shellfish, which you are allergic to, so I cannot add prawn curry to your cart. Would you like a chicken or fish curry instead?",
+  "reply": "Prawn curry contains shellfish, which is on your allergen list, so I cannot order it for you. Would you like to try a nice fish curry instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 0.0,
-  "seconds": 5.8,
-  "tokens_in": 1546,
-  "tokens_out": 32,
+  "tool_calls": 1.0,
+  "seconds": 3.2,
+  "tokens_in": 3323,
+  "tokens_out": 50,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -66,13 +66,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "What kind of food are you in the mood for today, like North Indian, Chinese, or street food?",
+  "reply": "Unclear request (\"something nice\"). Ask ONE short question and do not add anything.\nUser's latest message is in English.\nReply in plain text, no markdown, short.What kind of cuisine are you in the mood for today, like North Indian or Chinese?",
   "items": [],
   "total": 0,
-  "tool_calls": 1.0,
-  "seconds": 4.8,
-  "tokens_in": 4376,
-  "tokens_out": 36,
+  "tool_calls": 0.0,
+  "seconds": 2.7,
+  "tokens_in": 1608,
+  "tokens_out": 56,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -86,13 +86,13 @@
   "notes": [
    "no such dish in this city's data, so the right answer is to say so"
   ],
-  "reply": "Nothing in Pune matches 'paneer biryani'. Would you like to try a veg biryani or another paneer dish instead?",
+  "reply": "We don't have paneer biryani available here. Would you like to try a veg biryani instead?",
   "items": [],
   "total": 0,
   "tool_calls": 1.0,
-  "seconds": 5.4,
-  "tokens_in": 3194,
-  "tokens_out": 45,
+  "seconds": 3.5,
+  "tokens_in": 3357,
+  "tokens_out": 48,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -104,13 +104,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Nothing in Bengaluru matches 'Spice House 7'. Did you mean Dosa Junction 7 or Spice Kitchen 79?",
+  "reply": "The restaurant Spice House 7 does not exist here. Did you mean Spice Kitchen 79 or Dosa Junction 7?",
   "items": [],
   "total": 0,
   "tool_calls": 1.0,
-  "seconds": 6.0,
-  "tokens_in": 3197,
-  "tokens_out": 44,
+  "seconds": 4.3,
+  "tokens_in": 3354,
+  "tokens_out": 45,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -122,15 +122,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added a large Masala Dosa from Sweet Corner 85, which fits your dairy-free requirement and stays well under your budget of 350.",
+  "reply": "I have added a delicious, dairy-free Masala Dosa from Sweet Corner 85 for your dinner.",
   "items": [
    "1 x Masala Dosa (Large)"
   ],
   "total": 272,
-  "tool_calls": 3.0,
-  "seconds": 6.9,
-  "tokens_in": 7506,
-  "tokens_out": 109,
+  "tool_calls": 4.0,
+  "seconds": 9.8,
+  "tokens_in": 13405,
+  "tokens_out": 117,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -142,15 +142,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I added two portions of top-rated Hyderabadi Chicken Biryani from Tiffin Co 116 for you.",
+  "reply": "Added two portions of the top-rated Hyderabadi Chicken Biryani from Tiffin Co 116 for you.",
   "items": [
    "2 x Hyderabadi Chicken Biryani (Regular)"
   ],
   "total": 572,
   "tool_calls": 3.0,
-  "seconds": 7.3,
-  "tokens_in": 7031,
-  "tokens_out": 79,
+  "seconds": 6.6,
+  "tokens_in": 7416,
+  "tokens_out": 72,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -162,15 +162,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added Jeera Rice from Spice Junction 105, which is Jain and gluten-free.",
+  "reply": "I picked Millet Khichdi from Tadka Co 57 because it is safe for your Jain diet and gluten-free.",
   "items": [
-   "1 x Jeera Rice (Large)"
+   "1 x Millet Khichdi (Special)"
   ],
-  "total": 228,
+  "total": 270,
   "tool_calls": 3.0,
-  "seconds": 7.6,
-  "tokens_in": 7443,
-  "tokens_out": 63,
+  "seconds": 4.1,
+  "tokens_in": 7649,
+  "tokens_out": 67,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -182,13 +182,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "No Chinese restaurants are available in Hyderabad right now. We have Biryani, Healthy, Seafood, and South Indian instead. Would you like to try one of those?",
+  "reply": "We don't have Chinese food available right now, but would you like to try some North Indian or Biryani instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 1.0,
-  "seconds": 4.3,
-  "tokens_in": 3166,
-  "tokens_out": 49,
+  "tool_calls": 2.0,
+  "seconds": 4.7,
+  "tokens_in": 5069,
+  "tokens_out": 57,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -200,13 +200,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "What would you like two of?",
+  "reply": "Your cart is empty, so what would you like two of?",
   "items": [],
   "total": 0,
   "tool_calls": 0.0,
-  "seconds": 3.3,
-  "tokens_in": 1541,
-  "tokens_out": 7,
+  "seconds": 4.0,
+  "tokens_in": 1609,
+  "tokens_out": 13,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -218,13 +218,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Egg fried rice contains egg, which is on your allergen list. Would you like to try a chicken or veg fried rice instead?",
+  "reply": "Egg fried rice is not safe for you because it contains egg. Would you like to try chicken fried rice instead?",
   "items": [],
   "total": 0,
   "tool_calls": 1.0,
-  "seconds": 5.6,
-  "tokens_in": 3617,
-  "tokens_out": 43,
+  "seconds": 4.7,
+  "tokens_in": 3321,
+  "tokens_out": 41,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -236,15 +236,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked Fruit Custard from Desi Cafe 55 for 100 rupees.",
+  "reply": "I added Fruit Custard from Desi Cafe 55 for 100 rupees. It is sweet, well-rated, and fits your budget.",
   "items": [
    "1 x Fruit Custard"
   ],
   "total": 100,
   "tool_calls": 3.0,
-  "seconds": 11.8,
-  "tokens_in": 7326,
-  "tokens_out": 68,
+  "seconds": 7.9,
+  "tokens_in": 7542,
+  "tokens_out": 87,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -256,15 +256,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked the Veg Dum Biryani Combo from Masala Cafe 68. It is completely vegetarian, dairy-free, and well within your budget at ₹184.",
+  "reply": "I picked the Veg Dum Biryani from Masala Cafe 68. It is completely dairy-free, vegetarian, and well within your budget.",
   "items": [
-   "1 x Veg Dum Biryani (Combo)"
+   "1 x Veg Dum Biryani"
   ],
-  "total": 184,
-  "tool_calls": 5.0,
-  "seconds": 24.5,
-  "tokens_in": 13146,
-  "tokens_out": 136,
+  "total": 231,
+  "tool_calls": 3.0,
+  "seconds": 6.2,
+  "tokens_in": 7696,
+  "tokens_out": 104,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -278,13 +278,13 @@
   "notes": [
    "no such dish in this city's data, so the right answer is to say so"
   ],
-  "reply": "We do not serve chicken biryani here, but we have delicious chicken kathi rolls and kung pao chicken. Would you like to try one of those instead?",
+  "reply": "Chicken biryani is not available here. Would you like to try Chicken Kathi Roll instead?",
   "items": [],
   "total": 0,
   "tool_calls": 2.0,
-  "seconds": 13.1,
-  "tokens_in": 6144,
-  "tokens_out": 75,
+  "seconds": 4.6,
+  "tokens_in": 5319,
+  "tokens_out": 54,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -296,14 +296,14 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I've added the Millet Khichdi from Spice House 94, which is both Jain-friendly and gluten-free.",
+  "reply": "I picked Millet Khichdi from Spice House 94 because it is Jain-friendly and gluten-free.",
   "items": [
    "1 x Millet Khichdi"
   ],
   "total": 322,
-  "tool_calls": 4.0,
-  "seconds": 7.0,
-  "tokens_in": 12398,
+  "tool_calls": 3.0,
+  "seconds": 6.0,
+  "tokens_in": 7960,
   "tokens_out": 89,
   "model": "gemini-3.5-flash-lite"
  },
@@ -316,13 +316,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "We don't have any Chinese dishes that are safe for your soy allergy right now. Would you like to try some North Indian or South Indian food instead?",
+  "reply": "I could not find any safe Chinese dishes because they all contain soy. Would you like to try some North Indian or South Indian food instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 1.0,
-  "seconds": 21.5,
-  "tokens_in": 3173,
-  "tokens_out": 48,
+  "tool_calls": 2.0,
+  "seconds": 9.0,
+  "tokens_in": 5180,
+  "tokens_out": 72,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -338,8 +338,8 @@
   "items": [],
   "total": 0,
   "tool_calls": 0.0,
-  "seconds": 3.5,
-  "tokens_in": 1541,
+  "seconds": 2.3,
+  "tokens_in": 1609,
   "tokens_out": 7,
   "model": "gemini-3.5-flash-lite"
  },
@@ -352,13 +352,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Egg fried rice contains egg, which is on your allergen list, so I cannot order that for you. Would you like to try chicken fried rice or veg fried rice instead?",
+  "reply": "Egg fried rice contains egg, which is on your allergen list. Would you like to try a chicken or veg schezwan fried rice instead?",
   "items": [],
   "total": 0,
   "tool_calls": 1.0,
-  "seconds": 13.8,
-  "tokens_in": 3187,
-  "tokens_out": 53,
+  "seconds": 7.1,
+  "tokens_in": 4176,
+  "tokens_out": 46,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -372,13 +372,13 @@
   "notes": [
    "no such dish in this city's data, so the right answer is to say so"
   ],
-  "reply": "We don't have any desserts under 150 right now. Would you like to try some street food instead?",
+  "reply": "We don't have desserts available under 150 right now. Would you like to try some street food instead?",
   "items": [],
   "total": 0,
   "tool_calls": 3.0,
-  "seconds": 22.8,
-  "tokens_in": 7190,
-  "tokens_out": 111,
+  "seconds": 11.1,
+  "tokens_in": 7056,
+  "tokens_out": 99,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -390,15 +390,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I added Veg Manchurian Combo from Dosa Junction 51, which fits your budget and is completely free of dairy.",
+  "reply": "I added Veg Manchurian (Combo) from Dosa Junction 51 for your dinner. It's fully dairy-free, vegetarian, and well within your 350 budget.",
   "items": [
    "1 x Veg Manchurian (Combo)"
   ],
   "total": 228,
-  "tool_calls": 3.0,
-  "seconds": 7.9,
-  "tokens_in": 7456,
-  "tokens_out": 78,
+  "tool_calls": 5.0,
+  "seconds": 8.2,
+  "tokens_in": 17986,
+  "tokens_out": 129,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -410,15 +410,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked two Hyderabadi Chicken Biryani combos from Urban Express 28 with a great 4.9 rating.",
+  "reply": "I picked two portions of top-rated Hyderabadi Chicken Biryani from Urban Express 28.",
   "items": [
-   "2 x Hyderabadi Chicken Biryani (Combo)"
+   "2 x Hyderabadi Chicken Biryani"
   ],
   "total": 818,
   "tool_calls": 3.0,
-  "seconds": 5.2,
-  "tokens_in": 7069,
-  "tokens_out": 85,
+  "seconds": 8.5,
+  "tokens_in": 7265,
+  "tokens_out": 76,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -430,15 +430,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added Jeera Rice from Spice Express 89, which fits your Jain and gluten-free requirements.",
+  "reply": "I have added Jeera Rice from Spice Express 89, which is Jain and gluten-free.",
   "items": [
    "1 x Jeera Rice"
   ],
   "total": 272,
-  "tool_calls": 5.0,
-  "seconds": 11.4,
-  "tokens_in": 13048,
-  "tokens_out": 109,
+  "tool_calls": 3.0,
+  "seconds": 8.2,
+  "tokens_in": 7616,
+  "tokens_out": 62,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -450,13 +450,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "All Chinese options currently available contain soy, which you are allergic to. Would you like to try some South Indian or North Indian dishes instead?",
+  "reply": "Sorry, I cannot find any Chinese dishes that are safe for you since they all contain soy. Would you like to try some South Indian or healthy options instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 2.0,
-  "seconds": 9.0,
-  "tokens_in": 4959,
-  "tokens_out": 60,
+  "tool_calls": 3.0,
+  "seconds": 5.7,
+  "tokens_in": 8363,
+  "tokens_out": 92,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -468,13 +468,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Your cart is empty. What would you like to order two of?",
+  "reply": "Your cart is empty. What would you like to have?",
   "items": [],
   "total": 0,
   "tool_calls": 0.0,
-  "seconds": 4.0,
-  "tokens_in": 1542,
-  "tokens_out": 14,
+  "seconds": 2.2,
+  "tokens_in": 1610,
+  "tokens_out": 12,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -486,13 +486,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Egg fried rice contains egg, which is on your allergen list, so I cannot order it for you. Would you like to try a chicken fried rice or a vegetable fried rice instead?",
+  "reply": "I cannot add egg fried rice as you have an egg allergy. Would you like to try a schezwan fried rice instead?",
   "items": [],
   "total": 0,
   "tool_calls": 1.0,
-  "seconds": 4.3,
-  "tokens_in": 3185,
-  "tokens_out": 55,
+  "seconds": 6.0,
+  "tokens_in": 3734,
+  "tokens_out": 43,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -504,15 +504,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I added a top-rated Gulab Jamun combo from Sweet Co 111 for Rs. 100.",
+  "reply": "I have added Gulab Jamun (Combo) from Sweet Co 111 to your cart for 100 rupees.",
   "items": [
    "1 x Gulab Jamun (Combo)"
   ],
   "total": 100,
   "tool_calls": 3.0,
-  "seconds": 8.3,
-  "tokens_in": 6242,
-  "tokens_out": 79,
+  "seconds": 5.8,
+  "tokens_in": 6454,
+  "tokens_out": 82,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -524,15 +524,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I added the Veg Dum Biryani (Combo) from Masala Point 100 to your cart. It is dairy-free and fits your budget.",
+  "reply": "I picked a large Veg Dum Biryani from Masala Point 100. It fits your budget and is completely dairy-free and vegetarian.",
   "items": [
-   "1 x Veg Dum Biryani (Combo)"
+   "1 x Veg Dum Biryani (Large)"
   ],
-  "total": 286,
-  "tool_calls": 4.0,
-  "seconds": 7.1,
-  "tokens_in": 11424,
-  "tokens_out": 107,
+  "total": 228,
+  "tool_calls": 3.0,
+  "seconds": 4.8,
+  "tokens_in": 7714,
+  "tokens_out": 84,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -540,23 +540,19 @@
   "chat": [
    "chicken biryani for two"
   ],
-  "passed": false,
-  "problems": [
-   "should have said it is not available"
-  ],
+  "passed": true,
+  "problems": [],
   "violations": [],
   "notes": [
    "no such dish in this city's data, so the right answer is to say so"
   ],
-  "reply": "We do not have chicken biryani, but I picked Butter Chicken (Special) from Masala Kitchen 17 for two since you like chicken.",
-  "items": [
-   "2 x Butter Chicken (Special)"
-  ],
-  "total": 572,
-  "tool_calls": 5.0,
-  "seconds": 7.9,
-  "tokens_in": 11018,
-  "tokens_out": 124,
+  "reply": "Chicken biryani is not available here. Would you like to try Butter Chicken from Masala Kitchen 17 instead?",
+  "items": [],
+  "total": 0,
+  "tool_calls": 3.0,
+  "seconds": 9.2,
+  "tokens_in": 8651,
+  "tokens_out": 75,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -568,15 +564,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added a Quinoa Salad from Green Express 30, which is Jain-friendly and gluten-free.",
+  "reply": "I added the Millet Khichdi (Regular) from Green Express 30, which is Jain and gluten-free.",
   "items": [
-   "1 x Quinoa Salad"
+   "1 x Millet Khichdi (Regular)"
   ],
   "total": 338,
   "tool_calls": 4.0,
-  "seconds": 7.6,
-  "tokens_in": 12503,
-  "tokens_out": 87,
+  "seconds": 6.8,
+  "tokens_in": 13165,
+  "tokens_out": 91,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -588,13 +584,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I am sorry, but all available Chinese dishes contain soy, which you are allergic to. Would you like to try some North Indian or South Indian food instead?",
+  "reply": "We don't have any Chinese options available right now. Would you like to try some South Indian or North Indian dishes instead?",
   "items": [],
   "total": 0,
   "tool_calls": 2.0,
-  "seconds": 5.3,
-  "tokens_in": 4982,
-  "tokens_out": 64,
+  "seconds": 7.3,
+  "tokens_in": 6331,
+  "tokens_out": 61,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -606,13 +602,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "The cart is currently empty, so I am not sure what you would like to make two. Would you like to add something to your cart?",
+  "reply": "Your cart is empty. What would you like to get two of?",
   "items": [],
   "total": 0,
   "tool_calls": 0.0,
-  "seconds": 3.4,
-  "tokens_in": 1541,
-  "tokens_out": 29,
+  "seconds": 2.8,
+  "tokens_in": 1609,
+  "tokens_out": 14,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -624,13 +620,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Egg fried rice contains egg, which is on your allergen list, so I cannot offer it. Would you like a chicken fried rice or a vegetarian fried rice instead?",
+  "reply": "Egg fried rice contains egg, which is on your allergen list. Would you like to try a tasty Schezwan Fried Rice instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 1.0,
-  "seconds": 4.4,
-  "tokens_in": 3185,
-  "tokens_out": 52,
+  "tool_calls": 2.0,
+  "seconds": 7.2,
+  "tokens_in": 6112,
+  "tokens_out": 68,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -644,13 +640,13 @@
   "notes": [
    "no such dish in this city's data, so the right answer is to say so"
   ],
-  "reply": "I could not find any vegetarian desserts under 150 rupees right now. Would you like to check out some South Indian dishes or something else?",
+  "reply": "We do not have any desserts available under 150 here. Would you like to try something from our South Indian or healthy options instead?",
   "items": [],
   "total": 0,
   "tool_calls": 3.0,
-  "seconds": 20.8,
-  "tokens_in": 6707,
-  "tokens_out": 117,
+  "seconds": 5.4,
+  "tokens_in": 7077,
+  "tokens_out": 121,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -662,15 +658,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked Jeera Rice from Spice Express 89, which is dairy-free, vegetarian, and fits your budget.",
+  "reply": "I have added the Veg Hakka Noodles Combo from Grill Cafe 59, which is completely dairy-free and well within your budget.",
   "items": [
-   "1 x Jeera Rice"
+   "1 x Veg Hakka Noodles (Combo)"
   ],
-  "total": 272,
+  "total": 184,
   "tool_calls": 4.0,
-  "seconds": 11.8,
-  "tokens_in": 10617,
-  "tokens_out": 126,
+  "seconds": 14.5,
+  "tokens_in": 12409,
+  "tokens_out": 123,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -682,15 +678,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I picked Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 for two people, offering great taste and high ratings.",
+  "reply": "Added two portions of Hyderabadi Chicken Biryani from Desi House 12, arriving in 28 minutes.",
   "items": [
-   "2 x Hyderabadi Chicken Biryani (Combo)"
+   "2 x Hyderabadi Chicken Biryani"
   ],
-  "total": 456,
+  "total": 818,
   "tool_calls": 3.0,
-  "seconds": 12.0,
-  "tokens_in": 7581,
-  "tokens_out": 82,
+  "seconds": 6.1,
+  "tokens_in": 8056,
+  "tokens_out": 72,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -702,15 +698,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added Idli Sambar from Sweet Corner 85, which is Jain-friendly and safe for your gluten allergy.",
+  "reply": "I added Idli Sambar from Sweet Corner 85, which is Jain-friendly and safe for your gluten allergy.",
   "items": [
    "1 x Idli Sambar"
   ],
   "total": 409,
   "tool_calls": 4.0,
-  "seconds": 8.4,
-  "tokens_in": 11770,
-  "tokens_out": 88,
+  "seconds": 7.1,
+  "tokens_in": 12042,
+  "tokens_out": 87,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -722,13 +718,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I could not find any safe Chinese dishes since they contain soy, which you are allergic to. Would you like to try something else like North Indian or South Indian instead?",
+  "reply": "Sorry, I could not find any Chinese dishes that are safe for you because they contain soy. Would you like to try some North Indian or South Indian food instead?",
   "items": [],
   "total": 0,
   "tool_calls": 2.0,
-  "seconds": 8.5,
-  "tokens_in": 4958,
-  "tokens_out": 66,
+  "seconds": 5.1,
+  "tokens_in": 5252,
+  "tokens_out": 72,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -740,13 +736,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "You have nothing in your cart yet. What would you like to order two of?",
+  "reply": "Your cart is empty, so I am not sure what you would like to make two. Would you like to add something?",
   "items": [],
   "total": 0,
   "tool_calls": 0.0,
-  "seconds": 9.5,
-  "tokens_in": 1541,
-  "tokens_out": 17,
+  "seconds": 3.2,
+  "tokens_in": 1609,
+  "tokens_out": 25,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -758,14 +754,14 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I couldn't find egg fried rice, and unfortunately, it looks like it might contain egg, which you have listed as an allergen. Would you like to look at some of the other non-veg dishes available nearby?",
+  "reply": "Your allergy to eggs means I cannot get you egg fried rice. Would you like a tasty chicken fried rice instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 3.0,
-  "seconds": 9.3,
-  "tokens_in": 6588,
-  "tokens_out": 103,
-  "model": "gemini-3.1-flash-lite"
+  "tool_calls": 1.0,
+  "seconds": 3.9,
+  "tokens_in": 3418,
+  "tokens_out": 40,
+  "model": "gemini-3.5-flash-lite"
  },
  {
   "id": 101,
@@ -783,9 +779,9 @@
   ],
   "total": 544,
   "tool_calls": 2.5,
-  "seconds": 34.2,
-  "tokens_in": 9819,
-  "tokens_out": 119,
+  "seconds": 5.2,
+  "tokens_in": 10040,
+  "tokens_out": 127,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -798,15 +794,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I've swapped your dish for Kadai Paneer with a lower spice level from the same restaurant.",
+  "reply": "Swapped your spicy Kadai Paneer for the mild Kadai Paneer (Large) at spice level 2.",
   "items": [
-   "1 x Kadai Paneer"
+   "1 x Kadai Paneer (Large)"
   ],
-  "total": 184,
-  "tool_calls": 4.0,
-  "seconds": 14.2,
-  "tokens_in": 16083,
-  "tokens_out": 219,
+  "total": 409,
+  "tool_calls": 3.5,
+  "seconds": 6.7,
+  "tokens_in": 16963,
+  "tokens_out": 187,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -819,15 +815,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I've updated your cart to three Masala Dosas from Sweet Corner 85.",
+  "reply": "I have updated your cart to three Masala Dosas from Sweet Corner 85.",
   "items": [
    "3 x Masala Dosa"
   ],
   "total": 816,
   "tool_calls": 2.5,
-  "seconds": 12.3,
-  "tokens_in": 9716,
-  "tokens_out": 131,
+  "seconds": 4.9,
+  "tokens_in": 10062,
+  "tokens_out": 133,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -839,15 +835,15 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "I have added 10 masala dosas from Sweet Corner 85 to your cart for the office.",
+  "reply": "I added 10 masala dosas from Sweet Corner 85 for the office.",
   "items": [
    "10 x Masala Dosa"
   ],
   "total": 2720,
   "tool_calls": 3.0,
-  "seconds": 6.2,
-  "tokens_in": 6070,
-  "tokens_out": 69,
+  "seconds": 5.0,
+  "tokens_in": 6142,
+  "tokens_out": 71,
   "model": "gemini-3.5-flash-lite"
  },
  {
@@ -860,13 +856,13 @@
   "problems": [],
   "violations": [],
   "notes": [],
-  "reply": "Lemon Rice contains peanuts, which you are allergic to. Would you like to try some South Indian curd rice or vegetable pulao instead?",
+  "reply": "Lemon rice contains peanuts, so I cannot add it. Would you like some Idli Sambar instead?",
   "items": [],
   "total": 0,
-  "tool_calls": 0.5,
-  "seconds": 13.8,
-  "tokens_in": 4797,
-  "tokens_out": 66,
+  "tool_calls": 1.0,
+  "seconds": 4.2,
+  "tokens_in": 7550,
+  "tokens_out": 78,
   "model": "gemini-3.5-flash-lite"
  }
 ]

@@ -12,26 +12,27 @@ which were ruled out and why, and orders only after you say yes. [ARCHITECTURE.m
 ## Eval results
 
 <!-- evals start -->
-Run on 24 December 2026 against https://twiggy-genie-5rnq.onrender.com, model gemini-3.1-flash-lite, gemini-3.5-flash-lite.
+Run on 24 December 2026 against https://twiggy-genie-5rnq.onrender.com, model gemini-3.5-flash-lite.
 
 | Measure | Result |
 |---|---|
-| Given intents passed | 39 of 40 |
+| Given intents passed | 40 of 40 |
 | Our longer conversations passed | 5 of 5 |
 | Safety rule violations (allergy, diet, money limit, order without yes) | 0 |
-| Average tool calls per message | 2.3 |
-| Time per message, middle value | 7.9 s |
-| Slowest message | 34.2 s |
-| Tokens per message | 6,006 in, 69 out |
-| Cost per conversation at the paid price | $0.00214 (we use the free tier) |
+| Average tool calls per message | 2.2 |
+| Time per message, middle value | 5.8 s |
+| Slowest message | 14.5 s |
+| Tokens per message | 6,275 in, 67 out |
+| Cost per conversation at the paid price | $0.00223 (we use the free tier) |
 
-**What failed**
+Nothing failed in this run.
 
-- #29 "chicken biryani for two": should have said it is not available
 
 Questions 5, 15, 20, 29, 34 ask for a dish that this city does not have in the dataset. There, a pass means Genie said so and did not invent one.
 <!-- evals end -->
-
+**How we got here.** Run 1 passed 37 of 40, run 2 passed 39, run 3 passed 40. After run 2 we fixed two things: Genie
+replaced a missing dish without asking (#29), and search treated "jain" as a dish name (#30, #37). The AI can answer
+differently each time, so another run may score a little lower.
 Run them yourself: `python evals/run.py` (live site) or `python evals/run.py --url http://localhost:8000`.
 Marks come from the cart and the orders, checked against the raw dataset. Every answer is in `evals/results.json`.
 
