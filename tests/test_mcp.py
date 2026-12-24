@@ -221,3 +221,19 @@ def test_order_moves_through_every_stage(user):
             s.scalar(select(Order).where(Order.id == order_id)).placed_at = now() - timedelta(seconds=age)
         seen.append(u.call("track_order")["status"])
     assert seen == ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"]
+
+
+@pytest.mark.parametrize("query", ["jain food", "a light jain lunch", "vegetarian dinner", "gluten free food"])
+def test_diet_words_are_not_treated_as_dish_names(user, query):
+    assert user(diet="jain", city="Chennai").call("search_restaurants", query=query)["restaurants"]
+
+
+def test_allergy_words_in_a_query_count_as_an_allergy(user):
+    res = user().call("search_restaurants", query="dessert, no nuts", limit=20)
+    dishes = [d for r in res["restaurants"] for d in r["matching_dishes"]]
+    assert dishes and not any({"peanut", "tree_nut"} & set(d["allergens"]) for d in dishes)
+
+
+def test_a_missing_dish_is_not_replaced_silently(user):
+    res = user(city="Pune").call("search_restaurants", query="chicken biryani")
+    assert res["restaurants"] == [] and "do not add a different dish" in " ".join(res["notes"])

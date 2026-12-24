@@ -12,7 +12,24 @@ which were ruled out and why, and orders only after you say yes. [ARCHITECTURE.m
 ## Eval results
 
 <!-- evals start -->
-Not run yet.
+Run on 24 December 2026 against https://twiggy-genie-5rnq.onrender.com, model gemini-3.1-flash-lite, gemini-3.5-flash-lite.
+
+| Measure | Result |
+|---|---|
+| Given intents passed | 39 of 40 |
+| Our longer conversations passed | 5 of 5 |
+| Safety rule violations (allergy, diet, money limit, order without yes) | 0 |
+| Average tool calls per message | 2.3 |
+| Time per message, middle value | 7.9 s |
+| Slowest message | 34.2 s |
+| Tokens per message | 6,006 in, 69 out |
+| Cost per conversation at the paid price | $0.00214 (we use the free tier) |
+
+**What failed**
+
+- #29 "chicken biryani for two": should have said it is not available
+
+Questions 5, 15, 20, 29, 34 ask for a dish that this city does not have in the dataset. There, a pass means Genie said so and did not invent one.
 <!-- evals end -->
 
 Run them yourself: `python evals/run.py` (live site) or `python evals/run.py --url http://localhost:8000`.
@@ -71,7 +88,7 @@ To try it by hand: run `npx @modelcontextprotocol/inspector`, choose Streamable 
 - **Confirmation id.** It belongs to one user and one exact cart, lasts 10 minutes and works once.
 - **Genie cannot order by itself.** The AI is not given `preview_order` or `place_order`. Code makes the preview, and
   code places the order when the next message is a clear yes. "Yes but make it two" is not a clear yes.
-- **Several AI models.** If a model is silent for 15 seconds, busy or out of quota, the next one answers, and the failed
+- **Several AI models.** If a model is silent for 8 seconds, busy or out of quota, the next one answers, and the failed
   one is tried last for 3 minutes. `python check_ai.py` shows which models work with your keys.
 - **Limits stay for the whole chat.** "Under 300", "no peanuts" and "I am vegetarian" are read by code and added to
   every tool call, even if the AI forgets them.

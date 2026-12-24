@@ -10,7 +10,7 @@ from .models import Base, Dish, Restaurant
 if DATABASE_URL.startswith("sqlite"):
     _args = {"check_same_thread": False, "timeout": 15}
 else:
-    _args = {"prepare_threshold": None}  # Neon shares connections, so do not store prepared queries on them
+    _args = {"prepare_threshold": None, "connect_timeout": 10}  # Neon shares connections, so do not store prepared queries on them
 engine = create_engine(DATABASE_URL, connect_args=_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 

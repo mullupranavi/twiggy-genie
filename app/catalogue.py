@@ -10,8 +10,11 @@ from .geo import travel_minutes
 from .models import Dish, Restaurant, User
 from .rules import normalise_allergens, normalise_diet, short_reason, unverifiable_allergens, why_blocked
 from .schemas import DishOut, MenuResult, RestaurantMatch, RestaurantOut, RuledOut, SearchResult
+from .understand import allergens_to_avoid
 
-_FILLER = {"a", "an", "the", "some", "something", "food", "dish", "please", "for", "me", "with", "of", "and"}
+# Words that are not part of a dish name. Diet words are here because the diet filter already handles them.
+_FILLER = {"a", "an", "the", "some", "something", "food", "dish", "please", "for", "me", "with", "of", "and", "light",
+           "lunch", "dinner", "breakfast", "meal", "snack", "jain", "vegetarian", "spicy", "mild"}
 
 
 def _words(text: str) -> list[str]:
@@ -55,6 +58,11 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
            max_price: int | None = None, min_rating: float | None = None,
            max_eta_minutes: int | None = None, min_spice: int | None = None,
            max_spice: int | None = None, sort_by: str = "rating", limit: int = 5) -> SearchResult:
+    if query:  # "dessert, no nuts": avoid nuts, then look for "dessert"
+        avoid_allergens = list(avoid_allergens or []) + allergens_to_avoid(query)
+        dish_words = re.sub(r"\b(?:no|without)\s+\w+|\b\w+[- ]free\b", " ", query, flags=re.I)
+    else:
+        dish_words = ""
     allergens = normalise_allergens(list(user.allergens) + list(avoid_allergens or []))
     # Extra limits from the chat can only make things stricter. The profile always applies too.
     diets = {user.diet}
@@ -88,7 +96,7 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
                 and (min_spice is None or d.spice_level >= min_spice)
                 and (max_spice is None or d.spice_level <= max_spice))
 
-    words = [w for w in _words(query or "") if w not in _FILLER]
+    words = [w for w in _words(dish_words) if w not in _FILLER]
     pairs = [(r, d) for r in open_ones for d in r.dishes]
     if words:
         # 1) all words in the dish name  2) the restaurant's name  3) the cuisine
@@ -100,7 +108,8 @@ def search(s: Session, user: User, *, query: str | None = None, cuisine: str | N
             if any(set(words) <= set(_words(r.name)) for r in closed):
                 notes.append("That restaurant is closed and cannot take orders.")
             else:
-                notes.append(f"Nothing in {user.city} matches '{query}'. Do not invent a result.")
+                notes.append(f"Nothing in {user.city} matches '{query}'. Tell the user it is not available here. You may offer "
+                             "something similar, but do not add a different dish unless the user agrees.")
                 near = _name_suggestions(query, [r.name for r in open_ones])
                 if near:
                     notes.append(f"Similar restaurant names: {', '.join(near)}. Ask the user first.")

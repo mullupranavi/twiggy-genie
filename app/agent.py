@@ -14,6 +14,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 import httpx2
+from anyio import to_thread
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
 from sqlalchemy import select
@@ -32,6 +33,8 @@ PROMPT = """You are Genie, the food ordering helper of Twiggy, a food delivery a
 
 How to work:
 - Clear request (a dish, a cuisine, or limits such as spicy, price, time): search, choose the best match, and add it to the cart in this same turn. Do not ask permission to add.
+- A diet or a meal is clear enough: for "jain food" or "a light lunch", search without a query and pick a good dish.
+- If the user names a dish and it does not exist here, say so and offer one alternative as a question. Never add a different dish instead without their yes.
 - Unclear request (for example "something nice", or "make it two" when the cart is empty): ask exactly ONE short question and do not add anything.
 - "for two" means quantity 2. "Make it two" means mode="set", quantity=2 on the dish in the cart.
 - Swap: find the new dish first, in the SAME restaurant if possible (get_menu), remove the old dish (mode="set", quantity=0), then add the new one.
@@ -320,7 +323,8 @@ async def mcp_client(token: str) -> AsyncIterator[Client]:
 async def run_turn(user_id: int, token: str, text: str) -> AsyncIterator[dict]:
     """Handle one message. Yields events for the screen."""
     began = time.monotonic()
-    profile, messages, state = _load(user_id)
+    # Database work runs in a thread, so a slow database never freezes the whole server.
+    profile, messages, state = await to_thread.run_sync(_load, user_id)
     pending = state.pop("pending", None)  # a "yes" counts only right after the preview
     state.pop("preview", None)
     _remember_limits(state, text)
@@ -339,5 +343,6 @@ async def run_turn(user_id: int, token: str, text: str) -> AsyncIterator[dict]:
     if state.get("preview"):
         p = state["preview"]["cart"]
         note += f"\n\nPreview: {_cart_line(p)}. Total ₹{p['total']}. Waiting for yes."
-    _save(user_id, messages + [{"role": "user", "content": text}, {"role": "assistant", "content": note.strip() or "…"}], state)
+    new = [{"role": "user", "content": text}, {"role": "assistant", "content": note.strip() or "…"}]
+    await to_thread.run_sync(_save, user_id, messages + new, state)
     yield dict(type="done", tool_calls=turn.calls, seconds=round(time.monotonic() - began, 1), model=turn.model, **turn.usage)

@@ -11,7 +11,7 @@ from .config import LLM_PROVIDERS
 log = logging.getLogger("twiggy.llm")
 
 
-SILENCE_LIMIT = 15   # seconds without a single word from a model before we try the next one
+SILENCE_LIMIT = 8   # seconds without a single word from a model before we try the next one
 REST_SECONDS = 180   # a model that failed is tried last for this long
 _failed_at: dict[str, float] = {}
 
