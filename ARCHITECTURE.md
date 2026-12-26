@@ -61,6 +61,18 @@ As a second wall, the address always comes from the user's profile, and no tool 
 
 ## Data model
 
+```mermaid
+erDiagram
+  users ||--o{ tokens : has
+  users ||--o{ cart_items : has
+  users ||--o{ confirmations : has
+  users ||--o{ orders : places
+  users ||--o| chats : has
+  restaurants ||--o{ dishes : serves
+  restaurants ||--o{ orders : receives
+  dishes ||--o{ cart_items : "added as"
+```
+
 `users` own `cart_items`, `confirmations`, `orders`, `tokens` and one `chats` row. `restaurants` own `dishes`.
 Every query on user data filters by the user from the token. No tool accepts a user id.
 An order stores a copy of its items and prices, so it stays correct if the menu changes.

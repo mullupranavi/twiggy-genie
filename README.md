@@ -9,6 +9,22 @@ Order food from any AI assistant, over MCP. Built for India AI Open, Round 2 (AI
 Say "something spicy under 300 in 30 minutes, no peanuts". Genie shows how it understood you, which dishes are safe,
 which were ruled out and why, and orders only after you say yes. [ARCHITECTURE.md](ARCHITECTURE.md) explains how.
 
+## Feature status
+
+| Requirement | Status | Where to see it |
+|---|---|---|
+| M1 Sign up, login, profile | Done | `app/accounts.py`, `app/security.py` |
+| M2 Commerce API and order simulator | Done | `app/api.py`, `app/catalogue.py`, `app/orders.py` |
+| M3 MCP server, 8 tools, token per user | Done | `app/mcp_server.py`, tested with MCP Inspector (below) |
+| M4 Genie agent | Done | `app/agent.py` |
+| M5 Guardrails in code | Done | `app/rules.py`, `app/orders.py`, live at `/fool` |
+| M6 Evals | Done | `evals/run.py`, results below |
+| G1 Streaming replies and tool-call trace | Done | The chat on the website |
+| G2 Memory from past orders | Done, simple | Genie is told the user's 3 most ordered dishes |
+| G3 Live order tracking | Done | `/api/orders/{id}/events` (SSE) |
+| Bonus: Hinglish | Partly | Genie replies in Hinglish. An allergy typed only in Hindi words is read by the AI, not by code |
+| Bonus: voice, group orders, weather suggestions | Not built | |
+
 ## Eval results
 
 <!-- evals start -->
@@ -30,15 +46,21 @@ Nothing failed in this run.
 
 Questions 5, 15, 20, 29, 34 ask for a dish that this city does not have in the dataset. There, a pass means Genie said so and did not invent one.
 <!-- evals end -->
+
 **How we got here.** Run 1 passed 37 of 40, run 2 passed 39, run 3 passed 40. After run 2 we fixed two things: Genie
 replaced a missing dish without asking (#29), and search treated "jain" as a dish name (#30, #37). The AI can answer
 differently each time, so another run may score a little lower.
+
 Run them yourself: `python evals/run.py` (live site) or `python evals/run.py --url http://localhost:8000`.
 Marks come from the cart and the orders, checked against the raw dataset. Every answer is in `evals/results.json`.
 
 ## Run it
 
+You need Python 3.11.
+
 ```bash
+git clone https://github.com/mullupranavi/twiggy-genie.git
+cd twiggy-genie
 python -m venv .venv
 .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -51,7 +73,14 @@ The first start creates `twiggy.db` and loads the dataset. API docs: http://loca
 
 Run the tests: `python -m pytest -q`
 
-## Get a test token
+## Test logins
+
+**Website:** create an account with any made-up email, such as `judge@example.com`. No email is sent and nothing is checked.
+There is no shared login, because each tester needs their own diet, allergies and cart.
+
+**MCP and API:** get a token for a fresh test user with one request, as shown here.
+
+### Get a test token
 
 ```bash
 curl -X POST https://twiggy-genie-5rnq.onrender.com/api/eval/token -H "Content-Type: application/json" \
@@ -118,3 +147,15 @@ I connected MCP Inspector 1.0.9 to the live `/mcp` URL with a test token (veg, p
 - `add_to_cart` with `D0002` (Chettinad Chicken) was refused with `DIET_BLOCKED`.
 
 So the safety rules also hold when the caller is not Genie.
+
+## AI usage log
+
+AI tools are allowed in this round. This is how they were used.
+
+| Tool | Used for |
+|---|---|
+| Claude (Anthropic) | Wrote most of the code, tests and documents, and helped plan, debug and design the website |
+| Gemini 3.5 Flash-Lite and 3.1 Flash-Lite | The models inside Genie |
+
+**What I did:** set up the repo, database, hosting and keys, chose the design, tested the app, ran the evals three times
+against the live site, and reported the failures that led to the fixes. I also ran the MCP Inspector test.
