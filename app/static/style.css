@@ -213,3 +213,8 @@ code { display: block; background: var(--blush); padding: 10px 13px; border-radi
 .ideas-title { margin-top: 24px; font-size: 20px; font-weight: 500; }
 .ideas { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 @media (max-width: 900px) { .ideas { grid-template-columns: 1fr 1fr; } .quick { flex-wrap: nowrap; overflow-x: auto; margin-top: 12px; } .quick button { flex: none; } }
+
+/* Restaurant and menu lists */
+.list { display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; }
+.list button { display: grid; gap: 2px; text-align: left; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--text); }
+.list button:disabled { opacity: .5; }

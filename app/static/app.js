@@ -367,6 +367,60 @@ $("open-connect").onclick = () => {
 $("new-chat").onclick = async () => { if (!busy) { await api("/chat", "DELETE"); $("log").replaceChildren(); wall = preview = null; again = false; drawSide(); } };
 $("logout").onclick = async () => { await api("/auth/logout", "POST").catch(() => {}); if (token) signOut(); };
 
+/* ---------- browse restaurants ---------- */
+
+async function showRestaurants() {
+  try {
+    const out = await api("/restaurants?limit=20");
+    openDialog(el("div", { className: "stack" }, el("h2", { textContent: `Restaurants in ${profile.city}` }),
+      el("div", { className: "list" }, ...out.restaurants.map((r) => el("button", { type: "button", onclick: () => showMenu(r.id) },
+        el("strong", { textContent: r.name }),
+        el("span", { className: "muted", textContent: `${r.cuisine}, rated ${r.rating}${r.is_open ? "" : ", closed now"}` })))),
+      closeButton()));
+  } catch (err) { openDialog(el("p", { className: "error", textContent: err.message }), closeButton()); }
+}
+
+async function showMenu(id) {
+  const status = el("p", { role: "status" });
+  const change = async (body) => {
+    cart = await api("/cart", "POST", body);
+    preview = null; // the cart changed, so an old preview no longer counts
+    again = false;
+    drawSide();
+  };
+  const add = async (d) => {
+    try {
+      await change({ dish_id: d.id });
+      status.textContent = `${d.name} added. Cart total ${rupees(cart.total)}.`;
+    } catch (err) { status.textContent = err.message; }
+  };
+  const empty = async () => {
+    try {
+      for (const i of [...cart.items]) await change({ dish_id: i.dish_id, quantity: 0, mode: "set" });
+      status.textContent = "Cart is empty now.";
+    } catch (err) { status.textContent = err.message; }
+  };
+  try {
+    const m = await api(`/restaurants/${id}/menu`);
+    openDialog(el("div", { className: "stack" }, el("h2", { textContent: m.restaurant.name }),
+      el("div", { className: "list" }, ...m.dishes.map((d) => el("button", { type: "button", disabled: !d.allowed, onclick: () => add(d) },
+        el("strong", { textContent: d.name }),
+        el("span", { className: "muted", textContent: `${rupees(d.price)}, ${d.allowed ? "tap to add" : "not safe for your profile"}` })))),
+      status,
+      el("div", { className: "row" },
+        el("button", { type: "button", className: "primary", textContent: "Checkout", onclick: () => {
+          if (!cart.items.length) { status.textContent = "Add a dish first."; return; }
+          $("dialog").close();
+          send("Show me the order preview");
+        } }),
+        el("button", { type: "button", textContent: "Empty cart", onclick: empty }),
+        el("button", { type: "button", textContent: "Back", onclick: showRestaurants }),
+        closeButton())));
+  } catch (err) { openDialog(el("p", { className: "error", textContent: err.message }), closeButton()); }
+}
+
+$("new-chat").after(el("button", { type: "button", textContent: "Restaurants", onclick: showRestaurants }));
+
 /* ---------- start ---------- */
 
 async function openApp() {
