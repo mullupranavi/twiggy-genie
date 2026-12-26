@@ -205,3 +205,11 @@ code { display: block; background: var(--blush); padding: 10px 13px; border-radi
   #stage-main .tile:nth-child(4) { animation-delay: .12s; } #stage-main .tile:nth-child(n+5) { animation-delay: .16s; }
   @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
 }
+
+/* Home page: quick buttons and a wider card grid */
+.quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.quick button { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); }
+.quick button:hover { border-color: var(--tomato); color: var(--tomato-text); }
+.ideas-title { margin-top: 24px; font-size: 20px; font-weight: 500; }
+.ideas { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+@media (max-width: 900px) { .ideas { grid-template-columns: 1fr 1fr; } .quick { flex-wrap: nowrap; overflow-x: auto; margin-top: 12px; } .quick button { flex: none; } }

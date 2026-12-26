@@ -8,7 +8,25 @@ const DIETS = { veg: "Vegetarian", jain: "Jain", eggetarian: "Vegetarian + egg",
 const ALLERGENS = { dairy: "Dairy", gluten: "Gluten", soy: "Soy", peanut: "Peanut", tree_nut: "Tree nuts", egg: "Egg", shellfish: "Shellfish" };
 const STAGES = { PLACED: "Placed", ACCEPTED: "Accepted", PREPARING: "Preparing", OUT_FOR_DELIVERY: "Out for delivery", DELIVERED: "Delivered" };
 const TOOLS = { search_restaurants: "Search", get_menu: "Menu", add_to_cart: "Cart", view_cart: "Cart", preview_order: "Preview", place_order: "Order", track_order: "Track", cancel_order: "Cancel" };
-const EXAMPLES = { "Something spicy under 300 in 30 minutes": "Kadai Paneer", "Two masala dosas": "Masala Dosa", "A dessert, no nuts": "Gulab Jamun", "Jain food for dinner": "Idli Sambar" };
+// Home page cards: what the user says -> dish used for the photo.
+const ALL_EXAMPLES = {
+  "Something spicy under 300 in 30 minutes": "Kadai Paneer",
+  "Two masala dosas": "Masala Dosa",
+  "A dessert, no nuts": "Gulab Jamun",
+  "Jain food for dinner": "Idli Sambar",
+  "Veg biryani for two": "Veg Dum Biryani",
+  "Something tangy with rice": "Lemon Rice",
+  "Street food under 150": "Pav Bhaji",
+  "Something sweet and cold": "Rasmalai",
+  "A light breakfast": "Rava Upma",
+  "Noodles tonight": "Veg Hakka Noodles",
+  "A rich paneer curry": "Paneer Butter Masala",
+  "Something healthy and light": "Sprouts Chaat",
+};
+// 8 random cards on every page load.
+const EXAMPLES = Object.fromEntries(Object.entries(ALL_EXAMPLES).sort(() => Math.random() - 0.5).slice(0, 8));
+// One-tap buttons: label -> message sent to Genie.
+const QUICK = { "Breakfast": "Something for breakfast", "Lunch": "A filling lunch", "Snacks": "Evening snacks", "Dinner": "Something for dinner", "Under ₹150": "Food under 150", "In 30 minutes": "Food that arrives in 30 minutes", "Spicy": "Something spicy", "Sweets": "Something sweet" };
 
 let token = localStorage.getItem("twiggy_token");
 let profile = null, cart = { items: [], total: 0 }, order = null, tracking = null, wall = null, preview = null, again = false, busy = false, joining = true;
@@ -171,6 +189,8 @@ function drawStage() {
     $("stage-main").replaceChildren(
       el("h1", { className: "say", textContent: profile.name ? `What do you feel like eating, ${profile.name.split(" ")[0]}?` : "What do you feel like eating?" }),
       el("p", { className: "muted", textContent: "Say it your way. Genie checks every dish against your diet and allergies." }),
+      el("div", { className: "quick" }, ...Object.entries(QUICK).map(([label, text]) => el("button", { type: "button", textContent: label, onclick: () => send(text) }))),
+      el("h2", { className: "ideas-title", textContent: "Ideas for you" }),
       el("div", { className: "ideas" }, ...Object.entries(EXAMPLES).map(([t, dish]) => el("button", { type: "button", className: "tile", onclick: () => send(t) }, photo(dish), t))));
     return;
   }
