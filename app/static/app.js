@@ -8,21 +8,7 @@ const DIETS = { veg: "Vegetarian", jain: "Jain", eggetarian: "Vegetarian + egg",
 const ALLERGENS = { dairy: "Dairy", gluten: "Gluten", soy: "Soy", peanut: "Peanut", tree_nut: "Tree nuts", egg: "Egg", shellfish: "Shellfish" };
 const STAGES = { PLACED: "Placed", ACCEPTED: "Accepted", PREPARING: "Preparing", OUT_FOR_DELIVERY: "Out for delivery", DELIVERED: "Delivered" };
 const TOOLS = { search_restaurants: "Search", get_menu: "Menu", add_to_cart: "Cart", view_cart: "Cart", preview_order: "Preview", place_order: "Order", track_order: "Track", cancel_order: "Cancel" };
-// All example cards: what the user says -> dish used for the photo.
-const ALL_EXAMPLES = {
-  "Something spicy under 300 in 30 minutes": "Kadai Paneer",
-  "Two masala dosas": "Masala Dosa",
-  "A dessert, no nuts": "Gulab Jamun",
-  "Jain food for dinner": "Idli Sambar",
-  "Veg biryani for two": "Veg Biryani",
-  "Curd rice, quick delivery": "Curd Rice",
-  "Evening snacks under 150": "Samosa",
-  "Hot breakfast under 100": "Pongal",
-  "A light dinner, not oily": "Phulka",
-  "Something cheesy tonight": "Margherita Pizza",
-};
-// Pick 4 of them at random every time the page loads.
-const EXAMPLES = Object.fromEntries(Object.entries(ALL_EXAMPLES).sort(() => Math.random() - 0.5).slice(0, 4));
+const EXAMPLES = { "Something spicy under 300 in 30 minutes": "Kadai Paneer", "Two masala dosas": "Masala Dosa", "A dessert, no nuts": "Gulab Jamun", "Jain food for dinner": "Idli Sambar" };
 
 let token = localStorage.getItem("twiggy_token");
 let profile = null, cart = { items: [], total: 0 }, order = null, tracking = null, wall = null, preview = null, again = false, busy = false, joining = true;
