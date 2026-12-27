@@ -421,6 +421,39 @@ async function showMenu(id) {
 
 $("new-chat").after(el("button", { type: "button", textContent: "Restaurants", onclick: showRestaurants }));
 
+/* ---------- voice ordering: speech in and out ---------- */
+
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognition) {
+  let listening = false;
+  const mic = el("button", { type: "button", className: "mic", textContent: "🎤 Speak" });
+  const hear = new Recognition();
+  hear.lang = "en-IN";
+  const reset = () => { listening = false; mic.textContent = "🎤 Speak"; };
+  hear.onend = reset;
+  hear.onerror = (e) => {
+    reset();
+    $("message").placeholder = e.error === "not-allowed" ? "Allow the microphone to speak" : "Did not catch that. Try again";
+  };
+  hear.onresult = async (e) => {
+    const said = e.results[0][0].transcript;
+    if (busy) { $("message").value = said; return; }
+    await send(said);
+    // Read the reply aloud, including the total that needs a yes.
+    const last = [...document.querySelectorAll("#log .genie")].at(-1);
+    const reply = last && [".text", ".asks"].map((c) => last.querySelector(c).textContent).join(" ").trim();
+    if (reply) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(reply.replaceAll("₹", "rupees ")), { lang: "en-IN" }));
+  };
+  mic.onclick = () => {
+    speechSynthesis.cancel(); // do not let Genie's own voice be heard as an order
+    if (listening) return hear.stop();
+    listening = true;
+    mic.textContent = "Listening…";
+    hear.start();
+  };
+  $("send").before(mic);
+}
+
 /* ---------- start ---------- */
 
 async function openApp() {
