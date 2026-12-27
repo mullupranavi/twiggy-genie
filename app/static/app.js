@@ -25,6 +25,14 @@ const ALL_EXAMPLES = {
 };
 // 8 random cards on every page load.
 const EXAMPLES = Object.fromEntries(Object.entries(ALL_EXAMPLES).sort(() => Math.random() - 0.5).slice(0, 8));
+// Time of day suggestions, using the clock of the person's own device.
+function mealNow(hour = new Date().getHours()) {
+  if (hour >= 5 && hour < 11) return { title: "Good morning. Breakfast ideas", ideas: { "Idli for breakfast": "Idli Sambar", "A crispy masala dosa": "Masala Dosa", "Hot rava upma": "Rava Upma" } };
+  if (hour >= 11 && hour < 16) return { title: "Lunch time ideas", ideas: { "Veg biryani for lunch": "Veg Dum Biryani", "Lemon rice for lunch": "Lemon Rice", "A rich paneer curry": "Paneer Butter Masala" } };
+  if (hour >= 16 && hour < 19) return { title: "Evening snack ideas", ideas: { "Pav bhaji this evening": "Pav Bhaji", "A sprouts chaat": "Sprouts Chaat", "Something sweet with my snack": "Gulab Jamun" } };
+  if (hour >= 19 && hour < 23) return { title: "Dinner ideas", ideas: { "Paneer curry for dinner": "Kadai Paneer", "Noodles for dinner": "Veg Hakka Noodles", "A light khichdi dinner": "Millet Khichdi" } };
+  return { title: "Late night ideas", ideas: { "Something light right now": "Rava Upma", "Noodles right now": "Veg Hakka Noodles", "Something sweet right now": "Rasmalai" } };
+}
 // One-tap buttons: label -> message sent to Genie.
 const QUICK = { "Breakfast": "Something for breakfast", "Lunch": "A filling lunch", "Snacks": "Evening snacks", "Dinner": "Something for dinner", "Under ₹150": "Food under 150", "In 30 minutes": "Food that arrives in 30 minutes", "Spicy": "Something spicy", "Sweets": "Something sweet" };
 
@@ -190,7 +198,9 @@ function drawStage() {
       el("h1", { className: "say", textContent: profile.name ? `What do you feel like eating, ${profile.name.split(" ")[0]}?` : "What do you feel like eating?" }),
       el("p", { className: "muted", textContent: "Say it your way. Genie checks every dish against your diet and allergies." }),
       el("div", { className: "quick" }, ...Object.entries(QUICK).map(([label, text]) => el("button", { type: "button", textContent: label, onclick: () => send(text) }))),
-      el("h2", { className: "ideas-title", textContent: "Ideas for you" }),
+      el("h2", { className: "ideas-title", textContent: mealNow().title }),
+      el("div", { className: "ideas" }, ...Object.entries(mealNow().ideas).map(([t, dish]) => el("button", { type: "button", className: "tile", onclick: () => send(t) }, photo(dish), t))),
+      el("h2", { className: "ideas-title", textContent: "More ideas for you" }),
       el("div", { className: "ideas" }, ...Object.entries(EXAMPLES).map(([t, dish]) => el("button", { type: "button", className: "tile", onclick: () => send(t) }, photo(dish), t))));
     return;
   }
